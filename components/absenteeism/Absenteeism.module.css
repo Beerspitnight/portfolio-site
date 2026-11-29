@@ -1,0 +1,431 @@
+.figure {
+  margin: 28px 0 32px;
+}
+
+.caption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Headline numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-border);
+  margin: 24px 0 28px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 16px 18px 0;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--color-border);
+  padding-left: 16px;
+}
+
+.statValue {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.arrow,
+.vs {
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+  font-size: 0.8em;
+}
+
+.statLabel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* ---------- Roadmap ---------- */
+.roadmap {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.roadmapStep {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  background: #fff;
+}
+
+.roadmapNum {
+  font-size: 12px;
+  color: var(--color-accent);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.roadmapTitle {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+.roadmapBody {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+/* ---------- Trend chart ---------- */
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+  border: 1px solid var(--color-border);
+}
+
+.grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.axisLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--color-text-tertiary);
+}
+
+.marker {
+  stroke: var(--color-text);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.markerLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--color-text);
+}
+
+.seriesLabel {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--color-text);
+}
+
+.pointLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--color-accent);
+  font-weight: 700;
+}
+
+.lineSchool {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  fill: var(--color-accent);
+}
+
+path.lineSchool,
+path.lineState,
+path.lineBenchmark {
+  fill: none;
+}
+
+.lineState {
+  stroke: var(--color-text);
+  stroke-width: 2;
+  fill: var(--color-text);
+}
+
+.lineBenchmark {
+  stroke: #8a8a8a;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  fill: #8a8a8a;
+}
+
+/* ---------- Subgroup dumbbells ---------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dotBefore {
+  background: var(--color-bg);
+  border: 2px solid var(--color-text-tertiary);
+}
+
+.dotAfter {
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.benchKey {
+  display: inline-block;
+  width: 0;
+  height: 14px;
+  border-left: 2px dashed var(--color-text);
+}
+
+.dumbbells {
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.dbRow {
+  display: grid;
+  grid-template-columns: 190px 1fr 92px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dbSchool .dbLabel {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.dbLabel {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.3;
+}
+
+.dbTrack {
+  position: relative;
+  height: 16px;
+}
+
+.dbBench {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  border-left: 2px dashed var(--color-text);
+  opacity: 0.55;
+}
+
+.dbBar {
+  position: absolute;
+  top: 6px;
+  height: 4px;
+  background: var(--color-accent);
+  opacity: 0.35;
+}
+
+.dbBarRose {
+  background: var(--color-text);
+}
+
+.dbDot {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.dbValues {
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--color-text-tertiary);
+}
+
+.dbValues strong {
+  color: var(--color-text);
+}
+
+/* ---------- Tier ladder ---------- */
+.tiers {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tier {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.tier1 { border-left: 4px solid #ffb199; }
+.tier2 { border-left: 4px solid #ff7a4d; margin-left: 20px; }
+.tier3 { border-left: 4px solid var(--color-accent); margin-left: 40px; background: #fff4f0; }
+
+.tierRange {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tierUnit {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+
+.tierText {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.tierLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+/* ---------- Table ---------- */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  background: #fff;
+}
+
+.tableWrap:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.table thead th {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--color-rule);
+}
+
+.table th[scope='row'] {
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 600;
+  white-space: normal;
+  min-width: 170px;
+}
+
+.table .hl {
+  background: #fff1ec;
+  font-weight: 700;
+}
+
+.refRow th,
+.refRow td {
+  color: var(--color-text-tertiary);
+  font-style: italic;
+}
+
+.chartScroll {
+  overflow-x: auto;
+}
+
+/* ---------- Phone width ---------- */
+@media (max-width: 640px) {
+  .chartScroll .svg {
+    min-width: 520px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat + .stat {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    padding-left: 0;
+  }
+
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+
+  .dbRow {
+    grid-template-columns: 1fr 78px;
+    grid-template-areas:
+      'label values'
+      'track track';
+    row-gap: 6px;
+  }
+
+  .dbLabel { grid-area: label; }
+  .dbValues { grid-area: values; }
+  .dbTrack { grid-area: track; }
+
+  .tier {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .tier2 { margin-left: 10px; }
+  .tier3 { margin-left: 20px; }
+}

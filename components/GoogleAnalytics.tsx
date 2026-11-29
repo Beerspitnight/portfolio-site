@@ -1,8 +1,8 @@
 'use client';
 
 import Script from 'next/script';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, Suspense } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -14,14 +14,15 @@ declare global {
 
 function AnalyticsTracker() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
     if (!GA_MEASUREMENT_ID) return;
 
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
+    // Read the query string in the browser. useSearchParams() would force this
+    // part of every statically exported page to skip prerendering (React error #419).
+    const url = pathname + window.location.search;
     window.gtag('config', GA_MEASUREMENT_ID, { page_path: url });
-  }, [pathname, searchParams]);
+  }, [pathname]);
 
   return null;
 }
@@ -43,9 +44,7 @@ export default function GoogleAnalytics() {
           gtag('config', '${GA_MEASUREMENT_ID}');
         `}
       </Script>
-      <Suspense fallback={null}>
-        <AnalyticsTracker />
-      </Suspense>
+      <AnalyticsTracker />
     </>
   );
 }
